@@ -143,7 +143,7 @@ const Home = () => {
           </a>
 
           <a
-            href="https://drive.google.com/file/d/1GQLeqOxhIUqP5HoKWJ2NnJnNYdKiER9I/view?usp=sharing"
+            href="https://drive.google.com/file/d/13-TnHrLQBW_ekoWBmODQ5JR1CtZn2uGR/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             download
