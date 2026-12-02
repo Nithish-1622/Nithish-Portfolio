@@ -63,7 +63,7 @@ const projectsData = [
       "A task management platform for academic institutions enabling HoDs to assign tasks to faculty with role-based authentication, real-time tracking, submission workflows, calendar integration, and analytics dashboards. Features responsive design, JWT authentication, file uploads, and comprehensive reporting",
     // image: placeholderImages[5],
     techs: ["React", "Node", "Express", "MongoDB"],
-    link: "https://taskrise-v1.vercel.app/",
+    link: "https://taskrise.nithish16.me/",
     sample: [
       { label: "Email", value: "mmohammedmustafa" },
       { label: "Password", value: "123", role: "HOD" },
@@ -78,7 +78,7 @@ const projectsData = [
       "An AI-driven conversational platform utilizing advanced Llama-based RAG architecture via Ollama. It provides context-aware, multi-perspective responses with real-time data integration, ensuring accurate and relevant interactions across various scenarios.",
     // image: placeholderImages[5],
     techs: ["React", "Node", "Express", "MongoDB"],
-    link: "https://play.google.com/store/apps/details?id=com.vijayguhan.fourtrip",
+    link: "http://floatchat.nithish16.me",
     category: "ai-ml",
     
   },
@@ -88,7 +88,7 @@ const projectsData = [
       "Built a web-based email management platform enabling users to compose, send, receive, and organize emails with secure authentication through traditional login and Google OAuth integration, providing a streamlined alternative to conventional email clients.",
     // image: placeholderImages[5],
     techs: ["React", "Node", "Express", "MongoDB"],
-    link: "https://play.google.com/store/apps/details?id=com.vijayguhan.fourtrip",
+    link: "https://mailmate.nithish16.me",
     category: "mern",
   },
 
@@ -126,7 +126,7 @@ const projectsData = [
       "MetalliSense is an AI-powered foundries that optimizes alloy composition in real time.It analyzes spectrometer data to detect deviations and recommend precise alloy corrections. With explainable AI, it provides clear reasoning behind every suggestion.The system reduces material waste, re-trials, and improves overall quality consistency.",
     // image: placeholderImages[3],
     techs: ["React", "Node", "Express", "MongoDB"],
-    link: "https://lms-frontend-ten-hazel.vercel.app/",
+    link: "https://metallisense.automconsultancy.in",
     sample: [
       { label: "Admin Username", value: "24GVRADMIN001" },
       { label: "Password", value: "1234" },
@@ -169,6 +169,7 @@ const projectsData = [
       "A distributed runtime intelligence platform that captures and analyzes real-time system events using event-driven architecture. It enables trace-based monitoring, timeline reconstruction, and deep observability across microservices using Kafka streams and scalable backend services.",
     techs: ["Kafka", "Node", "Express", "PostgreSQL", "Docker"],
     category: "enterprise",
+    link : "https://aegis-runtime.nithish16.me",
   },
   {
     title: "RoadWatch",
@@ -182,6 +183,7 @@ const projectsData = [
     description:
       "A smart security intelligence platform designed for real-time threat detection and anomaly analysis. It integrates AI models to monitor system behavior, enforce RBAC, and provide actionable insights for proactive defense in modern applications.",
     techs: ["React", "Python", "FastAPI", "MongoDB"],
+    link : "https://vigilx.nithish16.me",
     category: "ai-ml",
   },
 ];
