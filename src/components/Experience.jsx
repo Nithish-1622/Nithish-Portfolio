@@ -470,7 +470,7 @@ const Experience = () => {
         </div>
 
         {/* Technical Stack Section */}
-        <div className="mt-20 sm:mt-32 mb-10 sm:mb-16">
+        <div id="skills" className="mt-20 sm:mt-32 mb-10 sm:mb-16">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12 border-2 border-slate-900 rounded-3xl p-8 sm:p-12 bg-white/90 backdrop-blur-xs shadow-brutalist">
             <div className="flex-1 max-w-xl">
               <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 mb-4 sm:mb-6 leading-tight">

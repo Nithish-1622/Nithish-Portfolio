@@ -3,7 +3,7 @@ import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 export function Contact() {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-transparent">
+    <div id="contact" className="min-h-screen flex flex-col justify-between bg-transparent">
       <div className="flex flex-col lg:flex-row items-center justify-center gap-16 py-20 px-4 md:px-16 lg:px-32">
         {/* Left Info */}
         <div className="flex-1 max-w-md w-full">
@@ -87,7 +87,7 @@ export function Contact() {
           <div className="text-lg font-bold tracking-wide">
             © {new Date().getFullYear()} Nithish S. All rights reserved.
           </div>
-          <div className="flex gap-6 text-gray-300 text-base">
+          <div className="flex flex-wrap justify-center gap-6 text-gray-300 text-base">
             <a
               href="tel:+919080463640"
               className="hover:text-[#ffd700] transition flex items-center gap-2"
@@ -108,6 +108,7 @@ export function Contact() {
             >
               <FaMapMarkerAlt /> Location
             </a>
+            <a href="#top" className="hover:text-[#ffd700] transition">Back to top ↑</a>
           </div>
         </div>
       </footer>

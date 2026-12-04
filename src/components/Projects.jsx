@@ -1,6 +1,7 @@
-import React, { useState } from "react";
-import { FaReact, FaPython, FaJs, FaNodeJs, FaDatabase } from "react-icons/fa";
-import { SiTensorflow, SiFlask, SiMongodb, SiArduino } from "react-icons/si";
+import { useRef, useState } from "react";
+import { HiArrowUpRight, HiXMark } from "react-icons/hi2";
+import AnimatedContent from "./react-bits/AnimatedContent";
+import SpotlightCard from "./react-bits/SpotlightCard";
 
 // Category definitions based on technology stacks
 const categories = [
@@ -11,46 +12,11 @@ const categories = [
   { id: "enterprise", label: "Enterprise/Big Data" },
 ];
 
-// Tech stack to category mapping
-const techToCategory = {
-  // MERN Stack
-  React: "mern",
-  Node: "mern",
-  Express: "mern",
-  MongoDB: "mern",
-  // AI/ML
-  Python: "ai-ml",
-  TensorFlow: "ai-ml",
-  Flask: "ai-ml",
-  FastAPI: "ai-ml",
-  // React Native
-  ReactNative: "react-native",
-  // Enterprise/Big Data
-  Kafka: "enterprise",
-  PostgreSQL: "enterprise",
-  Docker: "enterprise",
-};
-
-// Unique placeholder images for each project (replace with your own if available)
-
-// Tech stack icon mapping
-const techIcons = {
-  React: FaReact,
-  Python: FaPython,
-  JS: FaJs,
-  TensorFlow: SiTensorflow,
-  Flask: SiFlask,
-  Node: FaNodeJs,
-  MongoDB: SiMongodb,
-  Arduino: SiArduino,
-  Express: FaNodeJs,
-};
-
 const projectsData = [
   {
     title: "Legal Query AI",
     description:
-      "This project presents a smart legal AI platform that interprets natural language queries with 100% precision, using a powerful Llama-based RAG architecture via Ollama. It offers 5 line structured, scenario-specific outputs.It delivers jurisdiction-aware, legally authenticated results with versatile perspectives & real-time relevance.",
+      "A legal question-answering prototype that uses Llama and retrieval-augmented generation through Ollama to return concise, scenario-specific responses.",
     // image: placeholderImages[5],
     techs: ["React", "Node", "Express", "MongoDB"],
     link: "https://play.google.com/store/apps/details?id=com.vijayguhan.fourtrip",
@@ -73,7 +39,7 @@ const projectsData = [
     category: "mern",
   },
   {
-    title: "FloatChat – AI Powered Conversational Interface:",
+    title: "FloatChat",
     description:
       "An AI-driven conversational platform utilizing advanced Llama-based RAG architecture via Ollama. It provides context-aware, multi-perspective responses with real-time data integration, ensuring accurate and relevant interactions across various scenarios.",
     // image: placeholderImages[5],
@@ -123,7 +89,7 @@ const projectsData = [
   {
     title: "MetalliSense",
     description:
-      "MetalliSense is an AI-powered foundries that optimizes alloy composition in real time.It analyzes spectrometer data to detect deviations and recommend precise alloy corrections. With explainable AI, it provides clear reasoning behind every suggestion.The system reduces material waste, re-trials, and improves overall quality consistency.",
+      "Analyzes spectrometer readings to detect alloy composition deviations in foundries. Recommends real-time corrections and explains the reasoning behind each adjustment.",
     // image: placeholderImages[3],
     techs: ["React", "Node", "Express", "MongoDB"],
     link: "https://metallisense.automconsultancy.in",
@@ -166,7 +132,7 @@ const projectsData = [
   {
     title: "Aegis Runtime",
     description:
-      "A distributed runtime intelligence platform that captures and analyzes real-time system events using event-driven architecture. It enables trace-based monitoring, timeline reconstruction, and deep observability across microservices using Kafka streams and scalable backend services.",
+      "Streams runtime events through Kafka and reconstructs execution timelines across microservices. Correlates events by trace so developers can follow a request across service boundaries.",
     techs: ["Kafka", "Node", "Express", "PostgreSQL", "Docker"],
     category: "enterprise",
     link : "https://aegis-runtime.nithish16.me",
@@ -181,190 +147,101 @@ const projectsData = [
   {
     title: "VigilX",
     description:
-      "A smart security intelligence platform designed for real-time threat detection and anomaly analysis. It integrates AI models to monitor system behavior, enforce RBAC, and provide actionable insights for proactive defense in modern applications.",
+      "Monitors application behavior for anomalies and surfaces events for investigation. Combines model-based detection with role-based access control.",
     techs: ["React", "Python", "FastAPI", "MongoDB"],
     link : "https://vigilx.nithish16.me",
     category: "ai-ml",
   },
 ];
 
-const Projects = () => {
-  const [sampleOpen, setSampleOpen] = useState({
-    open: false,
-    data: null,
-    title: "",
-  });
+const featuredTitles = ["Aegis Runtime", "VigilX", "MetalliSense"];
+const orderedProjects = [
+  ...featuredTitles.map(title => projectsData.find(project => project.title === title)),
+  ...projectsData.filter(project => !featuredTitles.includes(project.title)),
+];
 
+export default function Projects() {
+  const [sampleProject, setSampleProject] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const sampleDialog = useRef(null);
 
   const filteredProjects = selectedCategory === "all"
-    ? projectsData
-    : projectsData.filter((project) => project.category === selectedCategory);
+    ? orderedProjects
+    : orderedProjects.filter(project => project.category === selectedCategory);
+
+  function openSample(project) {
+    setSampleProject(project);
+    sampleDialog.current.showModal();
+  }
 
   return (
-    <div className="py-16 px-4 md:px-8 lg:px-16 bg-transparent">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-          Projects.
-        </h1>
-        <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((category) => (
+    <section id="projects" className="portfolio-projects" aria-labelledby="projects-title">
+      <div className="portfolio-shell">
+        <AnimatedContent>
+          <h2 id="projects-title">Projects</h2>
+        </AnimatedContent>
+        <div className="portfolio-filters" role="group" aria-label="Filter projects">
+          {categories.map(category => (
             <button
               key={category.id}
+              type="button"
+              aria-pressed={selectedCategory === category.id}
               onClick={() => setSelectedCategory(category.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                selectedCategory === category.id
-                  ? "bg-indigo-600 text-white"
-                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-800"
-              }`}
             >
               {category.label}
             </button>
           ))}
         </div>
-        <p className="text-gray-600 mb-12 max-w-4xl">
-          Explore some of my notable projects, showcasing innovations in
-          technology and leadership. These initiatives reflect my commitment to
-          harnessing advanced techniques for impactful solutions in various
-          fields. Join me in discovering how I've combined creativity and
-          technical expertise to drive positive change.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="rounded-lg overflow-hidden shadow-xl bg-black relative group"
-              style={{
-                background:
-                  "linear-gradient(135deg, #f8fafc 80%, #e0e7ff 100%)",
-                border: "1px solid #e5e7eb",
-              }}
-            >
-              {/* Gradient overlay for card, no image */}
-              <div className="h-80 relative flex flex-col justify-center px-6 py-4">
-                <h2 className="text-gray-900 text-2xl font-bold mb-2">
-                  {project.title}
-                </h2>
-                <p className="text-gray-700 text-sm">{project.description}</p>
-                {/* Show Sample Login button if sample exists */}
-                {project.sample && (
-                  <button
-                    type="button"
-                    className="absolute top-4 right-4 bg-[#ffd700] text-black text-xs font-bold px-3 py-1 rounded-full shadow hover:bg-yellow-400 transition z-20"
-                    onClick={() =>
-                      setSampleOpen({
-                        open: true,
-                        data: project.sample,
-                        title: project.title,
-                      })
-                    }
-                  >
-                    Sample Login
-                  </button>
-                )}
+        <p className="sr-only" role="status">{filteredProjects.length} projects shown</p>
+        <div className="portfolio-project-grid">
+          {filteredProjects.map(project => (
+            <SpotlightCard key={project.title}>
+              <div className="portfolio-project-body">
+                <p className="portfolio-project-category">
+                  {categories.find(category => category.id === project.category).label}
+                </p>
+                <h3>{project.title}</h3>
+                <p className="portfolio-project-description">{project.description}</p>
+                <ul className="portfolio-tech" aria-label="Technologies">
+                  {project.techs.map(tech => <li key={tech}>{tech}</li>)}
+                </ul>
               </div>
-              {/* Tech stack icons using react-icons */}
-              <div className="absolute bottom-4 left-4 flex space-x-2">
-                {project.techs.map((tech, techIndex) => {
-                  const IconComponent = techIcons[tech];
-                  const bgColor =
-                    tech === "Python"
-                      ? "bg-blue-500"
-                      : tech === "JS"
-                      ? "bg-yellow-400"
-                      : tech === "React"
-                      ? "bg-cyan-400"
-                      : tech === "TensorFlow"
-                      ? "bg-orange-500"
-                      : tech === "Flask"
-                      ? "bg-gray-700"
-                      : tech === "Node"
-                      ? "bg-green-500"
-                      : tech === "MongoDB"
-                      ? "bg-green-700"
-                      : tech === "Arduino"
-                      ? "bg-teal-500"
-                      : tech === "Express"
-                      ? "bg-gray-800"
-                      : "bg-gray-500";
-
-                  return (
-                    <span
-                      key={techIndex}
-                      className={`w-8 h-8 rounded-full flex items-center justify-center ${bgColor} transition-transform transform hover:scale-110`}
-                      title={tech}
-                    >
-                      {IconComponent && (
-                        <IconComponent className="text-white text-sm" />
-                      )}
-                    </span>
-                  );
-                })}
-              </div>
-              {/* View project button */}
-              <div className="absolute bottom-4 right-4">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-black hover:bg-gray-800 text-white text-sm px-4 py-2 rounded-md transition duration-300"
-                >
-                  View Project
-                </a>
-              </div>
-            </div>
+              {(project.link || project.sample) && (
+                <div className="portfolio-project-actions">
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View project: ${project.title}`}>
+                      View project <HiArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
+                  {project.sample && (
+                    <button type="button" onClick={() => openSample(project)}>
+                      Sample login
+                    </button>
+                  )}
+                </div>
+              )}
+            </SpotlightCard>
           ))}
         </div>
       </div>
-      {/* Sample Login Modal */}
-      {sampleOpen.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div
-            className="rounded-xl shadow-2xl p-7 w-full max-w-sm relative flex flex-col items-center"
-            style={{
-              background: "linear-gradient(135deg, #f8fafc 80%, #e0e7ff 100%)",
-              border: "1px solid #e5e7eb",
-            }}
-          >
-            <button
-              className="absolute top-3 right-4 text-gray-500 hover:text-black text-2xl font-bold transition"
-              onClick={() =>
-                setSampleOpen({ open: false, data: null, title: "" })
-              }
-              aria-label="Close"
-            >
-              ×
-            </button>
-            <div className="text-xl font-bold text-gray-900 mb-2 text-center">
-              {sampleOpen.title}
-              
-            </div>
-            <div className="text-base text-[#ffd700] mb-4 font-semibold text-center">
-              Sample Login / Info
-            </div>
-            <div className="text-gray-700 text-sm space-y-2 w-full">
-              {sampleOpen.data.map((item, i) => (
-                <div
-                  key={i}
-                  className="flex justify-between items-center bg-white/70 rounded px-3 py-2 mb-1"
-                >
-                  <span className="font-semibold">{item.label}:</span>
-                  <div className="flex flex-col items-end">
-                    <span className="font-mono break-all">{item.value}</span>
-                    {item.role && (
-                      <span className="text-xs text-blue-600 font-semibold mt-1">
-                        ({item.role})
-                      </span>
-                    )}
-                  </div>
+      <dialog ref={sampleDialog} className="portfolio-dialog" aria-labelledby="sample-project-title" onClose={() => setSampleProject(null)}>
+        <form method="dialog">
+          <button aria-label="Close sample login"><HiXMark aria-hidden="true" /></button>
+        </form>
+        {sampleProject && (
+          <>
+            <h3 id="sample-project-title">{sampleProject.title} sample login</h3>
+            <dl>
+              {sampleProject.sample.map((item, index) => (
+                <div key={index}>
+                  <dt>{item.label}{item.role && ` (${item.role})`}</dt>
+                  <dd>{item.value}</dd>
                 </div>
               ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+            </dl>
+          </>
+        )}
+      </dialog>
+    </section>
   );
-};
-
-export default Projects;
+}
