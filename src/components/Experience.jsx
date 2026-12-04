@@ -141,48 +141,13 @@ const Experience = () => {
   ];
 
   const certifications = [
-    {
-      domain: "Cloud Computing",
-      cert: "Azure AI-201 Cloud Developer Associate",
-      org: "Microsoft",
-      date: "Sept 2026",
-      url: "#",
-    },
-    {
-      domain: "Python",
-      cert: "Advanced Diploma in Python Programming ADPP",
-      org: "CSC",
-      date: "Mar 2022",
-      url: "#",
-    },
-    {
-      domain: "HTML & CSS",
-      cert: "Web Developer Bootcamp",
-      org: "Udemy",
-      date: "Oct 2022",
-      url: "#",
-    },
-    {
-      domain: "REST API",
-      cert: "BackEnd RestAPI Mastery",
-      org: "Udemy",
-      date: "Sep 2023",
-      url: "#",
-    },
-    {
-      domain: "Machine Learning",
-      cert: "Supervised Machine Learning",
-      org: "Stanford University",
-      date: "Aug 2023",
-      url: "#",
-    },
-    {
-      domain: "Algorithms",
-      cert: "Deep Dive into Algorithm Design Paradigms",
-      org: "Udemy",
-      date: "Feb 2023",
-      url: "#",
-    },
+    { cert: "Azure AI-201 Cloud Developer Associate", org: "Microsoft" },
+    { cert: "Cloud Certified Architect Foundation", org: "Anthropic" },
+    { cert: "Cloud Practitioner", org: "AWS" },
+    { cert: "Data Science using Python", org: "NPTEL" },
+    { cert: "Design Thinking", org: "NPTEL" },
+    { cert: "Java Spring Boot – The Complete Guide", org: "Udemy" },
+    { cert: "React JS Masterclass: Zero To Job", org: "Udemy" },
   ];
 
   return (
@@ -517,43 +482,22 @@ const Experience = () => {
         {/* Certifications Section */}
         <div className="mt-20 sm:mt-32 mb-8">
           <div className="w-full mx-auto bg-white/90 backdrop-blur-xs rounded-3xl border-2 border-slate-900 p-6 sm:p-10 shadow-brutalist">
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-center text-slate-950 mb-2 sm:mb-4 tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-center text-slate-950 mb-5 sm:mb-8 tracking-tight">
               Certifications
             </h2>
-            <p className="text-base sm:text-lg text-center text-slate-600 mb-6 sm:mb-10 font-medium">
-              List of certifications and their details
-            </p>
             <div className="overflow-x-auto rounded-2xl border border-slate-300">
-              <table className="min-w-full text-xs sm:text-base text-left border-collapse">
+              <table className="min-w-full text-xs sm:text-base text-left border-collapse" aria-label="Certifications">
                 <thead>
                   <tr className="bg-slate-100 border-b border-slate-300 font-mono text-xs text-slate-800 uppercase">
-                    <th className="px-4 sm:px-6 py-3.5 font-bold">Domain</th>
-                    <th className="px-4 sm:px-6 py-3.5 font-bold">Certification</th>
-                    <th className="px-4 sm:px-6 py-3.5 font-bold">Issuing Organization</th>
-                    <th className="px-4 sm:px-6 py-3.5 font-bold">Issue Date</th>
-                    <th className="px-4 sm:px-6 py-3.5 font-bold">Credential URL</th>
+                    <th scope="col" className="px-4 sm:px-6 py-3.5 font-bold">Certification</th>
+                    <th scope="col" className="px-4 sm:px-6 py-3.5 font-bold">Issuer</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {certifications.map((cert, i) => (
-                    <tr
-                      key={i}
-                      className="transition-colors hover:bg-slate-50 font-sans"
-                    >
-                      <td className="px-4 sm:px-6 py-4 font-mono font-bold text-slate-900">{cert.domain}</td>
-                      <td className="px-4 sm:px-6 py-4 font-medium text-slate-900">{cert.cert}</td>
-                      <td className="px-4 sm:px-6 py-4 text-slate-600 font-medium">{cert.org}</td>
-                      <td className="px-4 sm:px-6 py-4 text-slate-500 font-mono text-xs">{cert.date}</td>
-                      <td className="px-4 sm:px-6 py-4">
-                        <a
-                          href={cert.url}
-                          className="font-mono text-xs font-bold text-slate-900 underline hover:text-slate-600 transition"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Credential Link
-                        </a>
-                      </td>
+                  {certifications.map(({ cert, org }) => (
+                    <tr key={cert} className="transition-colors hover:bg-slate-50 font-sans">
+                      <th scope="row" className="px-4 sm:px-6 py-4 text-left font-medium text-slate-900">{cert}</th>
+                      <td className="px-4 sm:px-6 py-4 text-slate-600 font-medium">{org}</td>
                     </tr>
                   ))}
                 </tbody>
