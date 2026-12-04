@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import { FaReact, FaPython, FaJs, FaNodeJs, FaDatabase } from "react-icons/fa";
 import { SiTensorflow, SiFlask, SiMongodb, SiArduino } from "react-icons/si";
 
@@ -196,22 +197,25 @@ const Projects = () => {
   });
 
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const grid = useRef(null);
+  const hasEntered = useInView(grid, { once: true });
 
   const filteredProjects = selectedCategory === "all"
     ? projectsData
     : projectsData.filter((project) => project.category === selectedCategory);
 
   return (
-    <div className="py-16 px-4 md:px-8 lg:px-16 bg-transparent">
+    <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-16 px-4 md:px-8 lg:px-16 bg-transparent">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+        <h2 id="projects-title" className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
           Projects.
-        </h1>
+        </h2>
         <div className="flex flex-wrap gap-2 mb-8">
           {categories.map((category) => (
             <button
               key={category.id}
               onClick={() => setSelectedCategory(category.id)}
+              aria-pressed={selectedCategory === category.id}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 selectedCategory === category.id
                   ? "bg-indigo-600 text-white"
@@ -229,12 +233,13 @@ const Projects = () => {
           fields. Join me in discovering how I've combined creativity and
           technical expertise to drive positive change.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={grid} data-entered={hasEntered} className="project-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project, index) => (
             <div
-              key={index}
-              className="rounded-lg overflow-hidden shadow-xl bg-black relative group"
+              key={project.title}
+              className="project-card rounded-lg overflow-hidden shadow-xl bg-black relative group"
               style={{
+                "--project-delay": `${Math.min(index, 5) * 40}ms`,
                 background:
                   "linear-gradient(135deg, #f8fafc 80%, #e0e7ff 100%)",
                 border: "1px solid #e5e7eb",
@@ -363,7 +368,7 @@ const Projects = () => {
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 };
 
