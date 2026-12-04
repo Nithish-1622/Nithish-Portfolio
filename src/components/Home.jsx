@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import EngineeringScene from "./EngineeringScene";
 import { FaLinkedin, FaGithub, FaXTwitter, FaInstagram } from "react-icons/fa6";
 import { HiArrowRight, HiSparkles, HiArrowUp, HiCommandLine, HiXMark, HiCheckCircle } from "react-icons/hi2";
 
@@ -16,7 +15,6 @@ const Home = () => {
 
   // Typewriter effect for roles
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -25,7 +23,7 @@ const Home = () => {
 
     const type = () => {
       const currentRole = roles[roleIndex];
-      if (!typewriterRef.current || motionPreference.matches) return;
+      if (!typewriterRef.current) return;
 
       if (isDeleting) {
         typewriterRef.current.innerText = currentRole.substring(0, charIndex - 1);
@@ -49,21 +47,8 @@ const Home = () => {
       timerId = setTimeout(type, typingSpeed);
     };
 
-    const updateMotion = () => {
-      clearTimeout(timerId);
-      roleIndex = 0;
-      charIndex = 0;
-      isDeleting = false;
-      if (typewriterRef.current) typewriterRef.current.innerText = roles[0];
-      if (!motionPreference.matches) timerId = setTimeout(type, 800);
-    };
-
-    updateMotion();
-    motionPreference.addEventListener("change", updateMotion);
-    return () => {
-      clearTimeout(timerId);
-      motionPreference.removeEventListener("change", updateMotion);
-    };
+    timerId = setTimeout(type, 800);
+    return () => clearTimeout(timerId);
   }, []);
 
   // Show floating dock ONLY when user scrolls down past the hero section
@@ -80,14 +65,14 @@ const Home = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const scrollToProjects = (e) => {
     e.preventDefault();
     const target = document.querySelector("#projects");
     if (target) {
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      target.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -120,56 +105,53 @@ const Home = () => {
       </div>
 
       {/* 2. Hero Content Stack */}
-      <div className="relative z-10 w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid lg:grid-cols-[1.08fr_1fr] items-center justify-items-center gap-8 lg:gap-12 my-auto py-8">
+      <div className="relative z-10 max-w-5xl px-6 mx-auto text-center flex flex-col items-center justify-center my-auto py-8">
         
-        <div className="portfolio-hero-copy flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
-          {/* Availability / Status Badge Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border-2 border-black/80 bg-white shadow-brutalist-sm mb-6 transition-transform hover:scale-105 cursor-default">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-status-pulse"></span>
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
-              ENGINEERING HIGH-PERFORMANCE SYSTEMS
-            </span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.05] max-w-4xl">
-            Hey, I'm Nithish
-          </h1>
-
-          {/* Dynamic Typewriter Roles Subheading */}
-          <div className="mt-6 flex justify-center items-center min-h-[44px]">
-            <h2
-              ref={typewriterRef}
-              className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-slate-900 tracking-wide inline-block border-r-4 border-slate-950 pr-2 motion-safe:animate-pulse"
-            >
-              A Full Stack Developer
-            </h2>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            <a
-              href="#projects"
-              onClick={scrollToProjects}
-              className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-slate-900 font-bold text-sm sm:text-base border border-slate-300 shadow-subtle-pill hover:shadow-md hover:border-slate-400 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <span className="text-base">🏆</span>
-              <span className="tracking-tight font-medium">View Featured Projects</span>
-              <span className="text-slate-500 transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </a>
-
-            <a
-              href="https://drive.google.com/file/d/13-TnHrLQBW_ekoWBmODQ5JR1CtZn2uGR/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-950 text-white font-bold text-sm sm:text-base border border-slate-950 shadow-md hover:bg-slate-800 transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <span>📄 View My Resume</span>
-            </a>
-          </div>
+        {/* Availability / Status Badge Pill */}
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border-2 border-black/80 bg-white shadow-brutalist-sm mb-6 transition-transform hover:scale-105 cursor-default">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-status-pulse"></span>
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
+            ENGINEERING HIGH-PERFORMANCE SYSTEMS
+          </span>
         </div>
-        <EngineeringScene />
+
+        {/* Main Headline */}
+        <h1 className="text-5xl xs:text-6xl sm:text-7xl md:text-8xl font-extrabold text-slate-950 tracking-tight leading-[1.05] max-w-4xl">
+          Hey, I'm Nithish
+        </h1>
+
+        {/* Dynamic Typewriter Roles Subheading */}
+        <div className="mt-6 flex justify-center items-center min-h-[44px]">
+          <h2
+            ref={typewriterRef}
+            className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-slate-900 tracking-wide inline-block border-r-4 border-slate-950 pr-2 animate-pulse"
+          >
+            A Full Stack Developer
+          </h2>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#projects"
+            onClick={scrollToProjects}
+            className="group relative inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-slate-900 font-bold text-sm sm:text-base border border-slate-300 shadow-subtle-pill hover:shadow-md hover:border-slate-400 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span className="text-base">🏆</span>
+            <span className="tracking-tight font-medium">View Featured Projects</span>
+            <span className="text-slate-500 transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </a>
+
+          <a
+            href="https://drive.google.com/file/d/13-TnHrLQBW_ekoWBmODQ5JR1CtZn2uGR/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-950 text-white font-bold text-sm sm:text-base border border-slate-950 shadow-md hover:bg-slate-800 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <span>📄 View My Resume</span>
+          </a>
+        </div>
       </div>
 
       {/* 3. Broader Angled Ticker Marquee Band (No Edge Clipping - Wide Viewport Bleed) */}
